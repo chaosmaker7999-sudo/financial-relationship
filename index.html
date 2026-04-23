@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Enchanted Codex — Federal Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --black:      #06050a;
+  --deep:       #0c0a12;
+  --stone:      #11101a;
+  --castle:     #161422;
+  --plum:       #2a1f3d;
+  --maroon:     #5c1a2e;
+  --crimson:    #8b2040;
+  --rose:       #c4526e;
+  --blush:      #e8899a;
+  --petal:      #f5c5ce;
+  --gold:       #c9922a;
+  --golden:     #e8c060;
+  --candle:     #f5d98a;
+  --cream:      #f8f0e8;
+  --parch:      #fdf8f0;
+  --glow-r:     0 0 40px rgba(139,32,64,0.45), 0 0 90px rgba(92,26,46,0.2);
+  --glow-gold:  0 0 25px rgba(232,192,96,0.45);
+  --glow-candle:0 0 60px rgba(245,217,138,0.15);
+  --border-r:   1px solid rgba(139,32,64,0.3);
+}
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 17px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ctext y='18' font-size='16'%3E🪄%3C/text%3E%3C/svg%3E") 4 18, auto;
+}
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(42,31,61,0.8) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 80% 100%, rgba(92,26,46,0.5) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(22,20,34,0.6) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, #06050a 0%, #0c0a12 100%);
+  pointer-events:none;
+}
+/* Stone texture */
+body::after {
+  content:'';
+  position:fixed; inset:0; z-index:1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none; opacity:0.6;
+}
+
+/* ── CANDLES ── */
+#candles { position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+.candle-wrap {
+  position:absolute;
+  bottom:-20px;
+  display:flex; flex-direction:column; align-items:center;
+  animation: candleFloat linear infinite;
+}
+.candle-body {
+  width:6px; height:22px;
+  background:linear-gradient(180deg, #f5d98a, #d4b060, #a07830);
+  border-radius:3px 3px 1px 1px;
+  box-shadow: 0 0 8px rgba(245,217,138,0.3);
+}
+.candle-flame {
+  width:8px; height:14px;
+  background:radial-gradient(ellipse at 50% 80%, #fff 0%, #f5d98a 30%, #e8a030 60%, transparent 100%);
+  border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  margin-bottom:-2px;
+  animation: flicker ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(245,180,50,0.9)) drop-shadow(0 0 12px rgba(245,130,30,0.6));
+}
+@keyframes candleFloat {
+  0%   { transform: translateY(0) translateX(0); opacity:0; }
+  10%  { opacity:0.9; }
+  90%  { opacity:0.7; }
+  100% { transform: translateY(-110vh) translateX(var(--drift)); opacity:0; }
+}
+@keyframes flicker {
+  0%,100%{transform:scaleX(1) scaleY(1) rotate(-2deg);}
+  25%{transform:scaleX(0.85) scaleY(1.1) rotate(2deg);}
+  50%{transform:scaleX(1.1) scaleY(0.9) rotate(-1deg);}
+  75%{transform:scaleX(0.9) scaleY(1.05) rotate(3deg);}
+}
+
+/* ── PETALS ── */
+.petal {
+  position:absolute;
+  font-size:12px;
+  animation: petalFall linear infinite;
+  opacity:0;
+  user-select:none;
+}
+@keyframes petalFall {
+  0%  { transform:translateY(-20px) rotate(0deg); opacity:0; }
+  10% { opacity:0.7; }
+  90% { opacity:0.4; }
+  100%{ transform:translateY(105vh) rotate(720deg); opacity:0; }
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--maroon);border-radius:3px;}
+
+/* ── WRAPPER ── */
+#app{position:relative;z-index:10;max-width:880px;margin:0 auto;padding:20px 16px 60px;}
+
+/* ── ORNAMENT ── */
+.ornament{text-align:center;margin:14px 0;opacity:0.6;}
+.ornament svg{width:320px;height:24px;}
+
+/* ── HEADER ── */
+header{text-align:center;padding:52px 20px 38px;position:relative;}
+.wand-icon{
+  font-size:3.2rem;line-height:1;
+  animation:wandFloat 4s ease-in-out infinite;
+  display:block;margin-bottom:12px;
+  filter:drop-shadow(0 0 20px rgba(232,192,96,0.8));
+}
+@keyframes wandFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.dedication{
+  font-family:'Cinzel',serif;font-size:0.72rem;
+  letter-spacing:0.35em;color:var(--golden);
+  text-transform:uppercase;margin-bottom:18px;opacity:0.9;
+}
+h1{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.5rem,5vw,2.9rem);
+  font-weight:900;
+  background:linear-gradient(135deg, var(--candle) 0%, var(--parch) 35%, var(--golden) 65%, var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.25;margin-bottom:12px;letter-spacing:0.04em;
+  filter:drop-shadow(0 2px 18px rgba(232,192,96,0.35));
+}
+.subtitle{
+  font-family:'EB Garamond',serif;font-style:italic;
+  font-size:1.15rem;color:var(--blush);opacity:0.9;letter-spacing:0.04em;
+}
+
+/* ── STATS BAR ── */
+.stats-bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0 32px;}
+.stat-pill{
+  background:linear-gradient(135deg,rgba(42,31,61,0.9),rgba(12,10,18,0.95));
+  border:var(--border-r);border-radius:50px;
+  padding:8px 22px;
+  font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.12em;color:var(--golden);
+  display:flex;align-items:center;gap:8px;
+  box-shadow:var(--glow-r);
+}
+.stat-pill .val{color:var(--cream);font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;}
+
+/* ── PROGRESS ── */
+.progress-wrap{
+  background:rgba(255,255,255,0.04);border-radius:50px;height:6px;
+  margin-bottom:36px;overflow:hidden;border:1px solid rgba(139,32,64,0.2);
+}
+.progress-bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--maroon),var(--crimson),var(--golden));
+  border-radius:50px;transition:width 0.6s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 14px rgba(139,32,64,0.7);
+}
+
+/* ── SECTION LABEL ── */
+.section-label{
+  font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.38em;
+  text-transform:uppercase;color:var(--blush);text-align:center;
+  margin-bottom:24px;opacity:0.7;
+}
+
+/* ── CARD ── */
+.q-card{
+  background:linear-gradient(150deg,rgba(22,20,34,0.97),rgba(12,10,18,0.98));
+  border:1px solid rgba(139,32,64,0.28);border-radius:22px;
+  padding:38px 42px;margin-bottom:20px;position:relative;overflow:hidden;
+  box-shadow:0 10px 50px rgba(0,0,0,0.65),inset 0 1px 0 rgba(232,192,96,0.07),var(--glow-r);
+  animation:cardIn 0.5s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.q-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--crimson),var(--golden),var(--crimson),transparent);
+  opacity:0.65;
+}
+.q-card::after{
+  content:attr(data-q);position:absolute;right:22px;top:18px;
+  font-family:'Cinzel Decorative',serif;font-size:0.66rem;
+  color:rgba(139,32,64,0.28);letter-spacing:0.1em;
+}
+/* Corner decorations */
+.q-card .corner{position:absolute;font-size:1.1rem;opacity:0.18;}
+.q-card .corner.tl{top:12px;left:14px;}
+.q-card .corner.br{bottom:12px;right:14px;}
+
+.q-num{font-family:'Cinzel',serif;font-size:0.63rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:13px;opacity:0.75;}
+.q-text{font-size:1.14rem;line-height:1.75;color:var(--parch);margin-bottom:24px;font-weight:500;}
+
+/* ── OPTIONS ── */
+.options{display:grid;gap:10px;}
+.option{
+  display:flex;align-items:flex-start;gap:14px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(139,32,64,0.18);border-radius:13px;
+  padding:14px 18px;cursor:pointer;transition:all 0.25s ease;
+  font-size:1rem;color:var(--cream);line-height:1.55;
+  position:relative;overflow:hidden;
+}
+.option::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(139,32,64,0.1),transparent);
+  opacity:0;transition:opacity 0.25s;border-radius:13px;
+}
+.option:hover{border-color:rgba(196,82,110,0.55);transform:translateX(5px);}
+.option:hover::before{opacity:1;}
+.option:hover .opt-letter{background:var(--maroon);color:var(--golden);}
+.opt-letter{
+  min-width:28px;height:28px;border-radius:50%;
+  background:rgba(139,32,64,0.15);border:1px solid rgba(139,32,64,0.35);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:0.68rem;font-weight:700;color:var(--blush);
+  flex-shrink:0;margin-top:2px;transition:all 0.25s;
+}
+.option.correct{background:rgba(20,70,30,0.28);border-color:rgba(80,180,90,0.45);}
+.option.correct .opt-letter{background:#0f3d18;color:#6dffa0;border-color:#1a6b30;}
+.option.wrong{background:rgba(120,10,30,0.28);border-color:rgba(220,60,80,0.45);}
+.option.wrong .opt-letter{background:#5a0a18;color:#ffaaaa;border-color:#8b1528;}
+.option.selected{border-color:var(--crimson);box-shadow:0 0 0 1px var(--crimson),inset 0 0 14px rgba(139,32,64,0.08);}
+.option.disabled{cursor:default;pointer-events:none;}
+
+/* ── FEEDBACK ── */
+.feedback{margin-top:18px;padding:14px 18px;border-radius:11px;font-style:italic;font-size:0.96rem;line-height:1.65;animation:fadeIn 0.4s ease;display:none;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.feedback.show{display:block;}
+.feedback.correct-fb{background:rgba(20,70,30,0.22);border:1px solid rgba(80,180,90,0.22);color:#90ffb8;}
+.feedback.wrong-fb{background:rgba(120,10,30,0.22);border:1px solid rgba(220,60,80,0.2);color:#ffb0b8;}
+
+/* ── BUTTONS ── */
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+.btn{
+  font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.22em;
+  text-transform:uppercase;padding:13px 32px;border-radius:50px;border:none;
+  cursor:pointer;transition:all 0.3s ease;position:relative;overflow:hidden;
+}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.06);opacity:0;transition:opacity 0.2s;}
+.btn:hover::after{opacity:1;}
+.btn:active{transform:scale(0.97);}
+.btn-primary{
+  background:linear-gradient(135deg,var(--plum),var(--maroon));
+  color:var(--golden);
+  box-shadow:0 4px 22px rgba(92,26,46,0.6),var(--glow-r);
+  border:1px solid rgba(200,145,42,0.28);
+}
+.btn-primary:hover{box-shadow:0 6px 32px rgba(139,32,64,0.7),var(--glow-r);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(245,240,232,0.18);}
+.btn-ghost:hover{border-color:rgba(196,82,110,0.5);color:var(--blush);}
+
+/* ── SCREENS ── */
+.screen{animation:screenIn 0.6s ease both;}
+@keyframes screenIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hidden{display:none!important;}
+
+/* ── LANDING ── */
+#landing{text-align:center;padding-top:10px;}
+.lore-block{
+  background:linear-gradient(135deg,rgba(42,31,61,0.55),rgba(12,10,18,0.75));
+  border:var(--border-r);border-radius:18px;
+  padding:30px 36px;font-style:italic;color:var(--cream);font-size:1.08rem;line-height:1.85;
+  position:relative;box-shadow:var(--glow-r);margin-bottom:34px;max-width:580px;margin-inline:auto;
+}
+.lore-block::before{content:'❝';position:absolute;top:-16px;left:24px;font-size:2.4rem;color:var(--crimson);opacity:0.7;font-family:'EB Garamond',serif;}
+.lore-block::after{content:'❞';position:absolute;bottom:-20px;right:24px;font-size:2.4rem;color:var(--crimson);opacity:0.7;font-family:'EB Garamond',serif;}
+.section-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 32px;}
+.s-pill{
+  background:rgba(42,31,61,0.55);border:1px solid rgba(139,32,64,0.25);
+  border-radius:50px;padding:5px 15px;
+  font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;
+}
+
+/* ── NAV ROW ── */
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px;}
+.q-counter{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.25em;color:var(--gold);opacity:0.75;}
+.timer-badge{
+  background:rgba(42,31,61,0.85);border:1px solid rgba(139,32,64,0.35);border-radius:50px;
+  padding:6px 18px;font-family:'Cinzel',serif;font-size:0.73rem;letter-spacing:0.15em;color:var(--golden);transition:color 0.3s;
+}
+.timer-badge.urgent{color:#ff9090;border-color:rgba(220,60,80,0.6);animation:pulse 0.8s ease infinite alternate;}
+@keyframes pulse{from{opacity:1}to{opacity:0.5}}
+
+/* ── RESULTS ── */
+#results{text-align:center;padding:20px 0;}
+.score-ring{
+  width:188px;height:188px;border-radius:50%;
+  background:conic-gradient(var(--crimson) var(--pct), rgba(255,255,255,0.04) 0);
+  margin:34px auto;display:flex;align-items:center;justify-content:center;position:relative;
+  box-shadow:var(--glow-r),0 0 0 4px rgba(139,32,64,0.18);
+  animation:ringIn 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes ringIn{from{transform:scale(0.55) rotate(-90deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+.score-ring::before{content:'';position:absolute;inset:14px;border-radius:50%;background:var(--deep);}
+.score-inner{position:relative;z-index:2;text-align:center;}
+.score-big{
+  font-family:'Cinzel Decorative',serif;font-size:2.5rem;font-weight:900;
+  background:linear-gradient(135deg,var(--golden),var(--cream));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;
+}
+.score-label{font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.28em;color:var(--gold);text-transform:uppercase;margin-top:5px;opacity:0.75;}
+.verdict-title{
+  font-family:'Cinzel Decorative',serif;font-size:clamp(1.3rem,4vw,2.1rem);
+  background:linear-gradient(135deg,var(--golden),var(--blush));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;
+}
+.verdict-msg{font-style:italic;font-size:1.07rem;color:var(--cream);opacity:0.82;max-width:500px;margin:0 auto 34px;line-height:1.8;}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:28px 0;}
+.r-tile{background:rgba(22,20,34,0.92);border:1px solid rgba(139,32,64,0.22);border-radius:14px;padding:18px 12px;text-align:center;box-shadow:0 4px 22px rgba(0,0,0,0.35);}
+.r-tile .rv{font-family:'Cinzel Decorative',serif;font-size:1.65rem;font-weight:700;color:var(--golden);line-height:1;margin-bottom:6px;}
+.r-tile .rl{font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.22em;color:var(--blush);text-transform:uppercase;opacity:0.8;}
+
+/* ── REVIEW ── */
+.review-card{
+  background:linear-gradient(150deg,rgba(22,20,34,0.97),rgba(12,10,18,0.97));
+  border-radius:18px;padding:28px 36px;margin-bottom:16px;
+  border:1px solid rgba(139,32,64,0.18);position:relative;overflow:hidden;
+  animation:cardIn 0.4s ease both;
+}
+.review-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.review-card.r-correct::before{background:linear-gradient(90deg,transparent,#00b350,transparent);}
+.review-card.r-wrong::before{background:linear-gradient(90deg,transparent,var(--crimson),transparent);}
+.review-tag{
+  font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;
+  padding:3px 12px;border-radius:50px;display:inline-block;margin-bottom:12px;
+}
+.r-correct .review-tag{background:rgba(0,70,30,0.32);color:#5dffaa;border:1px solid rgba(0,180,80,0.25);}
+.r-wrong   .review-tag{background:rgba(100,10,20,0.32);color:#ff9090;border:1px solid rgba(200,50,60,0.25);}
+.review-q{font-size:1.01rem;color:var(--parch);line-height:1.68;margin-bottom:12px;font-weight:500;}
+.review-opts{display:flex;flex-direction:column;gap:6px;}
+.rev-opt{padding:8px 14px;border-radius:8px;font-size:0.92rem;color:var(--cream);border:1px solid transparent;}
+.rev-opt.ans-correct{background:rgba(0,70,30,0.22);border-color:rgba(0,180,80,0.28);color:#90ffb8;}
+.rev-opt.ans-wrong{background:rgba(100,10,20,0.22);border-color:rgba(200,50,60,0.28);color:#ffb0b0;}
+.rev-opt.ans-normal{background:rgba(255,255,255,0.02);}
+
+footer{text-align:center;padding:22px;font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.28em;color:rgba(139,32,64,0.4);text-transform:uppercase;}
+
+@media(max-width:600px){
+  .q-card{padding:22px 18px;}
+  .review-card{padding:18px 16px;}
+  h1{font-size:1.45rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="candles"></div>
+
+<div id="app">
+
+  <!-- ═══ LANDING ═══ -->
+  <div id="landing" class="screen">
+    <header>
+      <span class="wand-icon">🪄</span>
+      <div class="dedication">Enchanted for the Brightest Witch — Mehul ✨</div>
+      <h1>The Enchanted Codex</h1>
+      <p class="subtitle">Federal Finance — A Magical Examination</p>
+      <div class="ornament">
+        <svg viewBox="0 0 320 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="12" x2="128" y2="12" stroke="url(#gl1)" stroke-width="1"/>
+          <polygon points="160,4 167,12 160,20 153,12" fill="#8b2040" opacity="0.7"/>
+          <circle cx="160" cy="12" r="4" fill="#e8c060" opacity="0.9"/>
+          <circle cx="135" cy="12" r="2.5" fill="#8b2040" opacity="0.4"/>
+          <circle cx="185" cy="12" r="2.5" fill="#8b2040" opacity="0.4"/>
+          <line x1="192" y1="12" x2="320" y2="12" stroke="url(#gl2)" stroke-width="1"/>
+          <defs>
+            <linearGradient id="gl1" x1="0" y1="0" x2="128" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8b2040" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#8b2040" stop-opacity="0.65"/>
+            </linearGradient>
+            <linearGradient id="gl2" x1="0" y1="0" x2="128" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8b2040" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#8b2040" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </header>
+
+    <div style="max-width:580px;margin:0 auto;">
+      <div class="lore-block">
+        The Great Hall falls silent. A thousand enchanted candles shimmer overhead.<br/>
+        Headmistress Mehul steps forth, her robes trailing rose and gold —<br/>
+        <em>"The Ministry of Finance has summoned thee. Prove thy mastery<br/>
+        of the Enchanted Laws of Federal Finance, brave soul."</em><br/><br/>
+        Take thy quill. The scroll awaits. 🌹⚡
+      </div>
+
+      <div class="section-pills">
+        <span class="s-pill">🏰 Federal Finance Basics</span>
+        <span class="s-pill">🏰 Principles</span>
+        <span class="s-pill">🏰 Revenue Sources</span>
+        <span class="s-pill">🏰 Central Sources</span>
+        <span class="s-pill">🏰 State Sources</span>
+        <span class="s-pill">🏰 Borrowing Powers</span>
+        <span class="s-pill">🏰 Finance Commission</span>
+        <span class="s-pill">🏰 14th FC</span>
+        <span class="s-pill">🏰 15th FC</span>
+        <span class="s-pill">🏰 Centre–State Conflicts</span>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill">🪄 Spells <span class="val">100</span></div>
+        <div class="stat-pill">🏰 Chapters <span class="val">10</span></div>
+        <div class="stat-pill">⏳ Time <span class="val">30s each</span></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startQuiz()">🪄 &nbsp; Cast the Spell — Begin!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ QUIZ ═══ -->
+  <div id="quiz" class="hidden screen">
+    <div class="nav-row">
+      <div class="q-counter" id="qCounter">Question 1 of 100</div>
+      <div class="timer-badge" id="timerBadge">⏳ 30s</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar" style="width:1%"></div>
+    </div>
+    <div class="section-label" id="sectionLabel">Chapter I — Federal Finance Basics</div>
+    <div class="q-card" id="qCard" data-q="">
+      <span class="corner tl">⚜</span>
+      <span class="corner br">⚜</span>
+      <div class="q-num" id="qNum">Question I</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="skipQuestion()">Skip ➤</button>
+      <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Next Spell ➤</button>
+    </div>
+  </div>
+
+  <!-- ═══ RESULTS ═══ -->
+  <div id="results" class="hidden screen">
+    <div class="ornament">
+      <svg viewBox="0 0 320 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="12" x2="128" y2="12" stroke="url(#gl1b)" stroke-width="1"/>
+        <polygon points="160,4 167,12 160,20 153,12" fill="#8b2040" opacity="0.7"/>
+        <circle cx="160" cy="12" r="4" fill="#e8c060" opacity="0.9"/>
+        <line x1="192" y1="12" x2="320" y2="12" stroke="url(#gl2b)" stroke-width="1"/>
+        <defs>
+          <linearGradient id="gl1b" x1="0" y1="0" x2="128" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8b2040" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#8b2040" stop-opacity="0.65"/>
+          </linearGradient>
+          <linearGradient id="gl2b" x1="0" y1="0" x2="128" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8b2040" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#8b2040" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <h2 class="verdict-title" id="verdictTitle">The Scroll is Complete</h2>
+    <p class="verdict-msg" id="verdictMsg"></p>
+    <div class="score-ring" id="scoreRing" style="--pct:0deg;">
+      <div class="score-inner">
+        <div class="score-big" id="scoreBig">—</div>
+        <div class="score-label">Score</div>
+      </div>
+    </div>
+    <div class="result-grid">
+      <div class="r-tile"><div class="rv" id="rCorrect">—</div><div class="rl">Correct</div></div>
+      <div class="r-tile"><div class="rv" id="rWrong">—</div><div class="rl">Wrong</div></div>
+      <div class="r-tile"><div class="rv" id="rSkipped">—</div><div class="rl">Skipped</div></div>
+      <div class="r-tile"><div class="rv" id="rPct">—</div><div class="rl">Accuracy</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="showReview()">📜 Review the Scroll</button>
+      <button class="btn btn-ghost" onclick="restartQuiz()">🪄 Cast Again</button>
+    </div>
+  </div>
+
+  <!-- ═══ REVIEW ═══ -->
+  <div id="review" class="hidden screen">
+    <header style="text-align:center;margin-bottom:36px;">
+      <span class="wand-icon" style="font-size:2rem">📜</span>
+      <h2 style="font-family:'Cinzel Decorative',serif;font-size:1.6rem;background:linear-gradient(135deg,var(--golden),var(--blush));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">The Revealed Scrolls</h2>
+    </header>
+    <div id="reviewList"></div>
+    <div class="btn-row" style="margin-top:34px;">
+      <button class="btn btn-primary" onclick="showResults()">← Back to Results</button>
+      <button class="btn btn-ghost" onclick="restartQuiz()">🪄 Cast Again</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>Enchanted with devotion 🌹 For the Brightest Witch — Mehul ✨ &copy; 2025</footer>
+
+<script>
+const questions = [
+  {s:"Federal Finance Basics",q:"Federal finance refers to:",o:["Only central government's income and expenditure","Only state governments' income and expenditure","Distribution of income and expenditure among central, state, and local governments","International financial system"],a:2},
+  {s:"Federal Finance Basics",q:"According to Dr. R.N. Bhargawa, federal finance includes:",o:["Only centre's finance","Only states' finance","Centre's finance, states' finance, and relationship between them","Local bodies' finance only"],a:2},
+  {s:"Federal Finance Basics",q:"In a unitary finance system:",o:["States have independent tax powers","Only central government spends and collects all revenue","Local governments are autonomous","There is no central government"],a:1},
+  {s:"Federal Finance Basics",q:"Which of the following is a characteristic of federal finance?",o:["Central government alone decides all taxes","States have no autonomy","Sources of income and heads of expenditure are distributed as per Constitution","No provision for financial disputes"],a:2},
+  {s:"Federal Finance Basics",q:"In case of financial dispute between centre and state, solution is sought:",o:["By a political party","According to constitutional provisions","By Supreme Court only in criminal matters","By the President directly"],a:1},
+  {s:"Federal Finance Basics",q:"In federal finance, states receive financial aid from:",o:["Foreign countries","Local bodies","The centre","World Bank"],a:2},
+  {s:"Federal Finance Basics",q:"Which statement is true about federal finance?",o:["States are completely independent to separate from centre","States remain subordinate to centre","Centre has no role in states' finance","States cannot borrow money"],a:1},
+  {s:"Federal Finance Basics",q:"Federal finance in India is based on which Act?",o:["Government of India Act, 1919","Government of India Act, 1935","Indian Independence Act, 1947","Constitution of India, 1950 only"],a:1},
+  {s:"Federal Finance Basics",q:"How many lists divide tax powers in Indian Constitution?",o:["Two – Centre and State","Three – Central, State, and Concurrent","Four – Central, State, Concurrent, Local","One – only Central"],a:1},
+  {s:"Federal Finance Basics",q:"The Concurrent List in Indian federal finance contains:",o:["Taxes only for centre","Taxes only for states","No tax sources; both centre and states can make laws on subjects","Only local taxes"],a:2},
+  {s:"Principles of Federal Finance",q:"Principle of Independence and Responsibility means:",o:["Centre can interfere in state taxes","Each government should be independent in its financial affairs","States must take permission for every expense","Only centre can raise loans"],a:1},
+  {s:"Principles of Federal Finance",q:"Principle of Adequacy and Elasticity requires:",o:["Only present needs to be met","Sources of income should be sufficient for present and future needs and flexible","Taxes should never change","Only centre should have elastic taxes"],a:1},
+  {s:"Principles of Federal Finance",q:"Principle of Administrative Efficiency in federal finance includes:",o:["High cost of tax collection","Maximum tax evasion","No double taxation and high administrative capability","Inter-state taxes managed by states"],a:2},
+  {s:"Principles of Federal Finance",q:"Principle of Uniformity means centre should:",o:["Give more facilities to rich states","Pursue uniform policy towards all states regarding economic burden and benefits","Ignore poor states","Have different policies for different regions"],a:1},
+  {s:"Principles of Federal Finance",q:"Principle of Transference/Balanced Development is based on:",o:["Giving more money to rich states","National minimum for people in different states","Removing centre's role","Only urban development"],a:1},
+  {s:"Principles of Federal Finance",q:"Principle of Transference leads to:",o:["Increase in interstate inequalities","Removal of interstate inequalities","No effect on states","Only centre becoming rich"],a:1},
+  {s:"Principles of Federal Finance",q:"Principle of Mutual Relations and Coordination applies to:",o:["Only taxation","Only public expenditure","Taxation, public expenditure, current budget, capital expenditure","Only borrowing"],a:2},
+  {s:"Principles of Federal Finance",q:"Which principle says taxes of regional nature should be managed by states?",o:["Principle of Uniformity","Principle of Administrative Efficiency","Principle of Independence","Principle of Adequacy"],a:1},
+  {s:"Principles of Federal Finance",q:"Under Principle of Adequacy, if states fail to meet requirements from taxes, they can:",o:["Print currency","Raise public loans","Stop functioning","Ask foreign aid"],a:1},
+  {s:"Principles of Federal Finance",q:"Principle of Transference involves transfer of finance from:",o:["Poor states to rich states","Affluent states to poor states","Centre to centre","States to local bodies"],a:1},
+  {s:"Revenue Sources — Central",q:"Which of the following is a Central Source of revenue?",o:["Land Revenue","Customs Duty","Entertainment Tax","Motor Vehicle Tax"],a:1},
+  {s:"Revenue Sources — Central",q:"The 80th Constitutional Amendment (2000) made which change?",o:["States cannot levy GST","All central taxes became shareable between centre and states","Corporation tax became non-shareable","Surcharge became shareable"],a:1},
+  {s:"Revenue Sources — Central",q:"Which tax is levied by centre but entire revenue is given to states?",o:["Income Tax","Corporation Tax","Certain taxes as per Finance Commission recommendations","GST on inter-state sales"],a:2},
+  {s:"Revenue Sources — Central",q:"Surcharge on Income Tax and Corporation Tax is:",o:["Shared with states","Kept only by centre","Given to local bodies","Distributed among all states equally"],a:1},
+  {s:"Revenue Sources — Central",q:"Integrated GST (IGST) is levied by:",o:["States only","Centre and shared with states","Local bodies","Only union territories"],a:1},
+  {s:"Revenue Sources — Central",q:"Which surcharge rate on super rich (annual income over ₹5 crore) is mentioned?",o:["15%","25%","37%","50%"],a:2},
+  {s:"Revenue Sources — Central",q:"Which tax is not shareable between centre and states?",o:["Income Tax","Corporation Tax","Surcharge","Customs Duty"],a:2},
+  {s:"Revenue Sources — Central",q:"Central Sales Tax has been:",o:["Increased","Abolished","Given to states","Made non-shareable"],a:1},
+  {s:"Revenue Sources — Central",q:"Corporation Tax is now:",o:["Non-shareable","Shareable between centre and states","Only for states","Abolished"],a:1},
+  {s:"Revenue Sources — Central",q:"The revenue from central taxes is divided into how many parts?",o:["Two","Three","Four","Five"],a:2},
+  {s:"Revenue Sources — State",q:"States can levy tax on:",o:["Customs Duty","Agricultural Income Tax","Corporation Tax","Surcharge on Income Tax"],a:1},
+  {s:"Revenue Sources — State",q:"Which of the following is a State source after GST implementation?",o:["SGST","Central Sales Tax","Customs Duty","Corporation Tax"],a:0},
+  {s:"Revenue Sources — State",q:"Profession Tax is levied by:",o:["Centre","States","Local bodies only","Finance Commission"],a:1},
+  {s:"Revenue Sources — State",q:"Maximum ceiling of Profession Tax was raised to:",o:["₹1,000 per annum","₹2,500 per annum","₹5,000 per annum","₹10,000 per annum"],a:1},
+  {s:"Revenue Sources — State",q:"Which tax has been abolished according to the text?",o:["Income Tax","Gift Tax","GST","Customs Duty"],a:1},
+  {s:"Revenue Sources — State",q:"Excise Duty on alcoholic liquors is levied by:",o:["Centre","States","Both centre and states","Local bodies"],a:1},
+  {s:"Revenue Sources — State",q:"Land Revenue is a source of:",o:["Central government","State government","Concurrent list","Local bodies only"],a:1},
+  {s:"Revenue Sources — State",q:"Value Added Tax (VAT) on petroleum products is levied by:",o:["Centre","States","Both","International body"],a:1},
+  {s:"Revenue Sources — State",q:"Estate Duty in India has been:",o:["Increased","Abolished","Given to states","Made a state tax"],a:1},
+  {s:"Revenue Sources — State",q:"Which tax is levied by centre but collected by states?",o:["Stamp Duty","Certain taxes as per constitutional provisions","GST","None of the above"],a:1},
+  {s:"Borrowing Powers",q:"Borrowing power of states is mentioned in:",o:["Article 280","Article 293","Article 270","Article 275"],a:1},
+  {s:"Borrowing Powers",q:"Central government can borrow on security of:",o:["State funds","Consolidated Fund of India","World Bank guarantee","State guarantees"],a:1},
+  {s:"Borrowing Powers",q:"States can borrow from:",o:["Only foreign countries","Central government also","Only local bodies","Only World Bank"],a:1},
+  {s:"Borrowing Powers",q:"Borrowing capacity of central government is:",o:["Less than states","Greater than states","Equal to states","Zero"],a:1},
+  {s:"Borrowing Powers",q:"Taxes levied by centre but given to states are decided by:",o:["State legislature","Finance Commission","Supreme Court","RBI"],a:1},
+  {s:"Finance Commission — Basics",q:"Finance Commission is appointed under:",o:["Article 270","Article 280","Article 275","Article 293"],a:1},
+  {s:"Finance Commission — Basics",q:"Finance Commission is appointed by:",o:["Prime Minister","President","Chief Justice of India","RBI Governor"],a:1},
+  {s:"Finance Commission — Basics",q:"Finance Commission is appointed every:",o:["3 years","5 years","6 years","10 years"],a:1},
+  {s:"Finance Commission — Basics",q:"President can appoint Finance Commission before 5 years if:",o:["States demand","He deems it necessary","Supreme Court orders","Opposition party asks"],a:1},
+  {s:"Finance Commission — Basics",q:"Main objective of Finance Commission is:",o:["To increase centre's revenue","To assess financial requirements of states and determine grants","To abolish state taxes","To print currency"],a:1},
+  {s:"Finance Commission — Basics",q:"Which of the following is a function of Finance Commission?",o:["To decide GST rates","To determine basis for allocation of divisible taxes","To elect President","To borrow from World Bank"],a:1},
+  {s:"Finance Commission — Basics",q:"First Finance Commission was appointed in:",o:["1947","1950","1951","1960"],a:2},
+  {s:"Finance Commission — Basics",q:"First Finance Commission Chairman was:",o:["Dr. Y.V. Reddy","Mr. K.C. Nyogi","Mr. N.K. Singh","Dr. C. Rangarajan"],a:1},
+  {s:"Finance Commission — Basics",q:"How many Finance Commissions have been set up so far as per text?",o:["10","12","15","20"],a:2},
+  {s:"Finance Commission — Basics",q:"Finance Commission's recommendation regarding grants is under:",o:["Article 270","Article 275","Article 280","Article 293"],a:1},
+  {s:"Finance Commission — Basics",q:"Which article allows President to notify any other financial matter to Finance Commission?",o:["Article 280(3)(d)","Article 270","Article 275","Article 293"],a:0},
+  {s:"Finance Commission — Basics",q:"The success of federal constitution depends on:",o:["Strong centre only","Success of financial relations","Weak states","No local bodies"],a:1},
+  {s:"Finance Commission — Basics",q:"Finance Commission considers the requirements of:",o:["Only centre","Only states","Both centre and states","Only local bodies"],a:2},
+  {s:"Finance Commission — Basics",q:"Grants-in-Aid are decided by:",o:["President directly","Finance Commission","State governments","Supreme Court"],a:1},
+  {s:"Finance Commission — Basics",q:"The purpose of Grants-in-Aid is:",o:["To make centre richer","To provide development opportunities to backward states","To reduce states' powers","To collect more taxes"],a:1},
+  {s:"Finance Commission — Basics",q:"Tax devolution is under:",o:["Article 275","Article 270","Article 280","Article 293"],a:1},
+  {s:"Finance Commission — Basics",q:"Grants-in-aid to states is under:",o:["Article 270","Article 275","Article 280","Article 293"],a:1},
+  {s:"14th Finance Commission",q:"Which Finance Commission was under chairmanship of Dr. Y.V. Reddy?",o:["12th","13th","14th","15th"],a:2},
+  {s:"14th Finance Commission",q:"Fourteenth Finance Commission was appointed on:",o:["January 2, 2013","January 26, 2015","December 15, 2014","April 1, 2016"],a:0},
+  {s:"14th Finance Commission",q:"Chairman of 14th Finance Commission was:",o:["Dr. Vijay L. Kelkar","Dr. Y.V. Reddy","Mr. N.K. Singh","Mr. K.C. Pant"],a:1},
+  {s:"14th Finance Commission",q:"14th Finance Commission's recommendations were for period:",o:["2012–2017","2014–2019","2015–2020","2016–2021"],a:2},
+  {s:"14th Finance Commission",q:"14th Finance Commission submitted its report on:",o:["January 2, 2013","December 15, 2014","April 1, 2015","March 31, 2020"],a:1},
+  {s:"14th Finance Commission",q:"Target for combined Debt-GDP ratio was recommended to be:",o:["Increased","Reduced","Kept same","Abolished"],a:1},
+  {s:"14th Finance Commission",q:"Target for fiscal deficit to GDP ratio for centre and states by 2016-17 was:",o:["5%","4%","3%","2%"],a:2},
+  {s:"14th Finance Commission",q:"14th Finance Commission recommended introduction of:",o:["Income Tax","Goods and Services Tax (GST)","Land Revenue","Profession Tax"],a:1},
+  {s:"14th Finance Commission",q:"14th Finance Commission recommended sharing of:",o:["Only state taxes","Union tax revenues with states","Only local taxes","No taxes"],a:1},
+  {s:"14th Finance Commission",q:"Which commission recommended restructuring of public finances?",o:["12th","13th","14th","15th"],a:2},
+  {s:"14th Finance Commission",q:"The 14th Finance Commission's recommendations were applicable till:",o:["31st March 2018","31st March 2019","31st March 2020","31st March 2021"],a:2},
+  {s:"14th Finance Commission",q:"Reduction of combined debt includes debts of:",o:["Only centre","Only states","Both centre and state governments","Only local bodies"],a:2},
+  {s:"14th Finance Commission",q:"Which commission recommended reducing fiscal deficit to 3% by 2016-17?",o:["13th","14th","15th","12th"],a:1},
+  {s:"14th Finance Commission",q:"14th Finance Commission was appointed by President under which article?",o:["270","280","275","293"],a:1},
+  {s:"14th Finance Commission",q:"Former governor of RBI who chaired 14th Finance Commission:",o:["Dr. C. Rangarajan","Dr. Y.V. Reddy","Dr. Vijay L. Kelkar","Mr. N.K. Singh"],a:1},
+  {s:"14th Finance Commission",q:"14th Finance Commission's recommendations included:",o:["Grants-in-aid to states","Increasing surcharge","Abolishing GST","Reducing states' share"],a:0},
+  {s:"15th Finance Commission",q:"The 15th Finance Commission chairman was:",o:["Dr. Y.V. Reddy","Mr. N.K. Singh","Dr. C. Rangarajan","Prof. A.M. Khusro"],a:1},
+  {s:"15th Finance Commission",q:"Fifteenth Finance Commission was constituted under chairmanship of:",o:["Dr. Y.V. Reddy","Mr. N.K. Singh","Dr. C. Rangarajan","Prof. A.M. Khusro"],a:1},
+  {s:"15th Finance Commission",q:"Fifteenth Finance Commission was constituted under which article?",o:["Article 270","Article 280","Article 275","Article 293"],a:1},
+  {s:"15th Finance Commission",q:"Which Finance Commission was constituted under N.K. Singh?",o:["13th","14th","15th","16th"],a:2},
+  {s:"15th Finance Commission",q:"Which commission was asked to consider population figures of 2011?",o:["14th","15th","13th","12th"],a:1},
+  {s:"15th Finance Commission",q:"The 15th Finance Commission continued the principle of:",o:["No sharing","Tax devolution with new criteria","Only grants","No local body grants"],a:1},
+  {s:"15th Finance Commission",q:"The Chairman of 15th Finance Commission previously served as:",o:["RBI Governor","Finance Secretary (former bureaucrat)","Prime Minister","Chief Justice"],a:1},
+  {s:"Centre–State Financial Relations",q:"One major conflict between centre and states in finance is:",o:["Centre gives too much money","Surcharge and cess are not shareable","States have more tax powers","No disputes exist"],a:1},
+  {s:"Centre–State Financial Relations",q:"Another conflict between centre and states is:",o:["GST Council voting structure favours centre","States control all taxes","Centre cannot borrow","No fiscal transfers"],a:0},
+  {s:"Centre–State Financial Relations",q:"Three main routes of fiscal transfer from centre to states are:",o:["Only loans","Tax devolution, grants-in-aid, scheme transfers","Only grants","Only tax devolution"],a:1},
+  {s:"Centre–State Financial Relations",q:"The need to transfer resources from centre to states arises because:",o:["States are rich","States' financial resources are limited and inelastic","Centre has no money","States cannot tax"],a:1},
+  {s:"Centre–State Financial Relations",q:"In Indian federal finance, the centre is:",o:["Weaker than states","More powerful than states in financial resources","Equal to states","Dependent on states for all taxes"],a:1},
+  {s:"Centre–State Financial Relations",q:"The advantage of centre having more financial power is:",o:["States become weaker","Centre can use excess resources as per national priorities","No advantage","States get no money"],a:1},
+  {s:"Centre–State Financial Relations",q:"The situation of states' financial resources is described as:",o:["Satisfactory","Not satisfactory but has national advantage","Excellent","No problem"],a:1},
+  {s:"Centre–State Financial Relations",q:"The ultimate objective of Finance Commission is to:",o:["Make centre richer","Keep financial situation balanced and avoid ill-will between centre and states","Abolish states","Stop all transfers"],a:1},
+  {s:"Centre–State Financial Relations",q:"The advantage of Indian financial system regarding income distribution is:",o:["No possibility of conflicts and controversies","States get all money","Centre gets no money","No need for Finance Commission"],a:0},
+  {s:"Centre–State Financial Relations",q:"Which article empowers Parliament to impose surcharge?",o:["Article 280","Article 271","Article 293","Article 275"],a:1},
+];
+
+const letters = ['a','b','c','d'];
+const TOTAL = questions.length;
+let current=0, score=0, wrong=0, skipped=0, answers=[];
+let timerInterval=null, timeLeft=30, answered=false;
+
+const romanNums=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV','XXV','XXVI','XXVII','XXVIII','XXIX','XXX','XXXI','XXXII','XXXIII','XXXIV','XXXV','XXXVI','XXXVII','XXXVIII','XXXIX','XL','XLI','XLII','XLIII','XLIV','XLV','XLVI','XLVII','XLVIII','XLIX','L','LI','LII','LIII','LIV','LV','LVI','LVII','LVIII','LIX','LX','LXI','LXII','LXIII','LXIV','LXV','LXVI','LXVII','LXVIII','LXIX','LXX','LXXI','LXXII','LXXIII','LXXIV','LXXV','LXXVI','LXXVII','LXXVIII','LXXIX','LXXX','LXXXI','LXXXII','LXXXIII','LXXXIV','LXXXV','LXXXVI','LXXXVII','LXXXVIII','LXXXIX','XC','XCI','XCII','XCIII','XCIV','XCV','XCVI','XCVII','XCVIII','XCIX','C'];
+
+function show(id){['landing','quiz','results','review'].forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function startQuiz(){current=0;score=0;wrong=0;skipped=0;answers=[];show('quiz');renderQuestion();}
+
+function renderQuestion(){
+  if(current>=TOTAL){endQuiz();return;}
+  answered=false;
+  const q=questions[current];
+  document.getElementById('qCounter').textContent=`Question ${current+1} of ${TOTAL}`;
+  document.getElementById('sectionLabel').textContent=`Chapter — ${q.s}`;
+  document.getElementById('qNum').textContent=`Spell ${romanNums[current]||current+1}`;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qCard').dataset.q=`Q.${current+1}`;
+  document.getElementById('progressBar').style.width=`${(current/TOTAL)*100}%`;
+  const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';
+  document.getElementById('nextBtn').classList.add('hidden');
+  const box=document.getElementById('optionsBox');box.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const div=document.createElement('div');div.className='option';
+    div.innerHTML=`<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    div.onclick=()=>selectAnswer(i);box.appendChild(div);
+  });
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);timeLeft=30;updateTimerUI();
+  timerInterval=setInterval(()=>{timeLeft--;updateTimerUI();if(timeLeft<=0){clearInterval(timerInterval);if(!answered)timeUp();}},1000);
+}
+function updateTimerUI(){
+  const b=document.getElementById('timerBadge');
+  b.textContent=`⏳ ${timeLeft}s`;
+  b.className='timer-badge'+(timeLeft<=8?' urgent':'');
+}
+function timeUp(){
+  if(answered)return;answered=true;skipped++;
+  answers.push({chosen:-1,correct:questions[current].a});
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  opts[questions[current].a].classList.add('correct');
+  showFeedback(false,true);
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+function selectAnswer(idx){
+  if(answered)return;answered=true;clearInterval(timerInterval);
+  const q=questions[current];
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(idx===q.a){
+    score++;opts[idx].classList.add('correct','selected');
+    answers.push({chosen:idx,correct:q.a});showFeedback(true,false);
+  } else {
+    wrong++;opts[idx].classList.add('wrong','selected');opts[q.a].classList.add('correct');
+    answers.push({chosen:idx,correct:q.a});showFeedback(false,false);
+  }
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+function showFeedback(correct,skp){
+  const fb=document.getElementById('feedback');
+  if(skp){
+    fb.className='feedback wrong-fb show';
+    fb.textContent="⏳ Time's up! The enchanted scroll reveals the correct answer.";
+  } else if(correct){
+    fb.className='feedback correct-fb show';
+    const m=['✨ Brilliant! Headmistress Mehul is delighted!','🪄 A perfect spell, wizard!','💛 The Sorting Hat approves of thee!','🌹 Magnificent! Mehul smiles upon thy answer.','⚡ Ten points to thy house!'];
+    fb.textContent=m[Math.floor(Math.random()*m.length)];
+  } else {
+    fb.className='feedback wrong-fb show';
+    const m=['🌹 Alas, that incantation was wrong.','🕯️ The candles flicker — study harder.','📜 Consult the textbook once more.','🏰 The castle walls whisper the correct answer.','🦉 The owl shakes its head...'];
+    fb.textContent=m[Math.floor(Math.random()*m.length)];
+  }
+}
+function skipQuestion(){
+  if(answered)return;clearInterval(timerInterval);skipped++;
+  answers.push({chosen:-1,correct:questions[current].a});
+  answered=true;
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  opts[questions[current].a].classList.add('correct');
+  showFeedback(false,true);
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+function nextQuestion(){current++;renderQuestion();}
+
+function endQuiz(){
+  clearInterval(timerInterval);
+  const pct=Math.round((score/TOTAL)*100);
+  document.getElementById('progressBar').style.width='100%';
+  document.getElementById('scoreRing').style.setProperty('--pct',`${pct*3.6}deg`);
+  document.getElementById('scoreBig').textContent=`${score}/${TOTAL}`;
+  document.getElementById('rCorrect').textContent=score;
+  document.getElementById('rWrong').textContent=wrong;
+  document.getElementById('rSkipped').textContent=skipped;
+  document.getElementById('rPct').textContent=pct+'%';
+  let title,msg;
+  if(pct>=90){title='🏆 Grand Witch of Federal Finance';msg='Thou hast mastered every scroll! Headmistress Mehul rises with pride — the Ministry of Finance bows before thy wisdom. Thou art the brightest witch of thy age! ✨🌹';}
+  else if(pct>=75){title='⚡ Valiant Scholar of Hogwarts';msg='A gallant performance! The enchanted candles burn brighter for thee. A little more study and the Headmistress shall award thee the highest honours. 🕯️';}
+  else if(pct>=60){title='📜 Apprentice of the Codex';msg='A commendable effort, dear wizard. Return to the enchanted scrolls and thy knowledge shall deepen. Mehul believes in thee! 🌹';}
+  else if(pct>=40){title='🦉 Young Student of the Arts';msg='The journey is long but the heart is brave. Study the ancient codex again — the castle\'s library awaits thee. 🏰';}
+  else{title='🕯️ The Codex Calls Thee Back';msg="Headmistress Mehul has sent a loving decree — visit the enchanted library once more before the next examination. Thou shalt rise! 🌹✨";}
+  document.getElementById('verdictTitle').textContent=title;
+  document.getElementById('verdictMsg').textContent=msg;
+  show('results');
+}
+
+function showReview(){
+  const list=document.getElementById('reviewList');list.innerHTML='';
+  questions.forEach((q,i)=>{
+    const ans=answers[i];
+    const isCorrect=ans&&ans.chosen===ans.correct;
+    const wasSkipped=ans&&ans.chosen===-1;
+    const card=document.createElement('div');
+    card.className=`review-card ${isCorrect?'r-correct':'r-wrong'}`;
+    const tag=isCorrect?'✓ Correct':(wasSkipped?'⏭ Skipped':'✗ Wrong');
+    const optsHtml=q.o.map((opt,oi)=>{
+      let cls='ans-normal';
+      if(oi===q.a)cls='ans-correct';
+      else if(ans&&oi===ans.chosen&&oi!==q.a)cls='ans-wrong';
+      return`<div class="rev-opt ${cls}">${letters[oi]}) ${opt}</div>`;
+    }).join('');
+    card.innerHTML=`<span class="review-tag">${tag}</span><div class="review-q">Q${i+1}. ${q.q}</div><div class="review-opts">${optsHtml}</div>`;
+    list.appendChild(card);
+  });
+  show('review');
+}
+function showResults(){show('results');}
+function restartQuiz(){startQuiz();}
+
+// Floating candles & petals
+(function(){
+  const c=document.getElementById('candles');
+  const petalEmojis=['🌸','🌹','✨','💕','🌺','💫'];
+  for(let i=0;i<28;i++){
+    const wrap=document.createElement('div');
+    wrap.className='candle-wrap';
+    const drift=(Math.random()-0.5)*80;
+    wrap.style.cssText=`left:${Math.random()*100}vw;--drift:${drift}px;animation-duration:${8+Math.random()*10}s;animation-delay:${Math.random()*10}s;`;
+    wrap.innerHTML=`<div class="candle-flame"></div><div class="candle-body"></div>`;
+    c.appendChild(wrap);
+  }
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div');
+    p.className='petal';
+    p.textContent=petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    p.style.cssText=`left:${Math.random()*100}vw;top:-30px;font-size:${10+Math.random()*10}px;animation-duration:${10+Math.random()*12}s;animation-delay:${Math.random()*12}s;`;
+    c.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
